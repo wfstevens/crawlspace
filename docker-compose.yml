@@ -1,0 +1,17 @@
+services:
+  crawlspace:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: crawlspace:dev
+    volumes:
+      # Mount source code for development
+      - .:/app:ro
+      # Separate volume for data persistence
+      - crawlspace-data:/app/data
+    environment:
+      - LOG_LEVEL=DEBUG
+    command: --help
+
+volumes:
+  crawlspace-data:
